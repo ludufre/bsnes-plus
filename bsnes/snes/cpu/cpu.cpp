@@ -81,6 +81,7 @@ void CPU::enter() {
       status.interrupt_pending = false;
       if(status.nmi_pending) {
         status.nmi_pending = false;
+        status.irq_pending = false;
         status.interrupt_vector = (regs.e == false ? 0xffea : 0xfffa);
         op_irq();
       } else if(status.irq_pending) {
