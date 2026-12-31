@@ -114,8 +114,10 @@ void SMP::reset() {
   status.dsp_addr = 0x00;
 
   //$00f4-$00f7
+  static const char *kp = getenv("CICLONE_SMP_KEEPPORTS");
+  static const bool keepports = kp && *kp && *kp != '0';
   for(unsigned i = 0; i < 4; i++) {
-    port.cpu_to_smp[i] = 0;
+    if(ciclone_powering || !keepports) port.cpu_to_smp[i] = 0;
     port.smp_to_cpu[i] = 0;
   }
 
